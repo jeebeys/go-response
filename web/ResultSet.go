@@ -1,7 +1,7 @@
 package web
 
-type ResultSet []interface{}
+type ResultSet []any
 
-func (r ResultSet) Append(items ...interface{}) ResultSet {
+func (r ResultSet) Append(items ...any) ResultSet {
 	return append(r, items...)
 }

@@ -1,7 +1,6 @@
 package web
 
-type ResultObj map[string]interface {
-}
+type ResultObj map[string]any
 
 func NewResultObj(success bool) ResultObj {
 	return ResultObj{}.Data("success", success)
@@ -12,7 +11,7 @@ func (r ResultObj) Message(message string) ResultObj {
 	return r
 }
 
-func (r ResultObj) Data(key string, val interface{}) ResultObj {
+func (r ResultObj) Data(key string, val any) ResultObj {
 	r[key] = val
 	return r
 }
@@ -24,7 +23,7 @@ func (r ResultObj) GetMessage() string {
 	return r["message"].(string)
 }
 
-func (r ResultObj) GetData(key string) interface{} {
+func (r ResultObj) GetData(key string) any {
 	return r[key]
 }
 
